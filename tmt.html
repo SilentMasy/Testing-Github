@@ -46,6 +46,52 @@
   .mssv strong { color: var(--ink); font-weight: 700; }
   .intro { margin-top: 16px; color: var(--muted); max-width: 34ch; }
 
+  .more {
+    background: var(--accent);
+    color: #fff;
+    padding: 56px 24px 64px;
+  }
+  .more-inner { max-width: 1040px; margin: 0 auto; }
+  .more h2 {
+    font-size: 1.5rem;
+    border-bottom: 0;
+    padding-bottom: 0;
+    margin-bottom: 8px;
+  }
+  .more > .more-inner > p { color: rgba(255, 255, 255, 0.85); max-width: 52ch; }
+  .more ul {
+    list-style: none;
+    margin-top: 28px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .more a {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 28px;
+    min-height: 128px;
+    padding: 18px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 6px;
+    color: #fff;
+    text-decoration: none;
+    transition: background 0.15s, color 0.15s;
+  }
+  .more a strong { font-size: 1.25rem; font-weight: 700; line-height: 1.25; }
+  .more a span { font-size: 0.875rem; opacity: 0.85; word-break: break-all; }
+  .more a:hover, .more a:focus-visible { background: #fff; color: var(--accent); }
+  .more a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .more a.home { background: rgba(255, 255, 255, 0.14); border-color: #fff; }
+  .more a.home:hover, .more a.home:focus-visible { background: #fff; }
+  @media (max-width: 960px) { .more ul { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) {
+    .more { padding: 40px 16px 48px; }
+    .more ul { grid-template-columns: 1fr; }
+    .more a { min-height: 0; gap: 12px; }
+  }
+
   main section + section { margin-top: 56px; }
   h2 {
     font-size: 1.5rem;
@@ -138,5 +184,18 @@
       </section>
     </main>
   </div>
+
+  <footer class="more">
+    <div class="more-inner">
+      <h2>Xem các trang khác của nhóm</h2>
+      <p>Chọn một trang để xem phần giới thiệu của từng thành viên.</p>
+      <ul>
+        <li><a class="home" href="index.html"><strong>Trang nhóm 5</strong><span>index.html</span></a></li>
+        <li><a href="khanhdang.html"><strong>Khanhdang</strong><span>khanhdang.html</span></a></li>
+        <li><a href="Page-T%C3%A2n.html"><strong>Tân</strong><span>Page-Tân.html</span></a></li>
+        <li><a href="page-bao-minh.html"><strong>Bảo Minh</strong><span>page-bao-minh.html</span></a></li>
+      </ul>
+    </div>
+  </footer>
 </body>
 </html>
