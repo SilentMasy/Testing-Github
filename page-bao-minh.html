@@ -1,14 +1,14 @@
 
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Personal portfolio of Bao Minh">
+    <meta name="description" content="Bao Minh's personal portfolio website">
     <title>Bao Minh | Personal Portfolio</title>
 
     <style>
-        /* General settings */
+        /* General Settings */
         * {
             margin: 0;
             padding: 0;
@@ -17,17 +17,24 @@
 
         :root {
             --primary-color: #2563eb;
+            --secondary-color: #dbeafe;
             --dark-color: #172554;
             --background-color: #f8fafc;
             --text-color: #334155;
+            --muted-color: #64748b;
+            --white: #ffffff;
             --section-width: 1000px;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
             font-family: Arial, sans-serif;
             background-color: var(--background-color);
             color: var(--text-color);
-            line-height: 1.6;
+            line-height: 1.7;
         }
 
         .container {
@@ -37,52 +44,203 @@
 
         /* Header */
         .site-header {
-            background-color: white;
+            background-color: var(--white);
             border-bottom: 1px solid #e2e8f0;
-            padding: 24px 0;
+            padding: 22px 0;
         }
 
         .brand {
             color: var(--dark-color);
-            font-size: 24px;
+            font-size: 25px;
             font-weight: bold;
             text-decoration: none;
+            letter-spacing: -1px;
         }
 
-        /* Main content */
+        .brand span {
+            color: var(--primary-color);
+        }
+
+        /* Main Content */
         main {
             min-height: 70vh;
-            padding: 60px 0;
+            padding: 55px 0;
         }
 
         section {
-            margin-bottom: 40px;
-            padding: 32px;
-            background-color: white;
-            border-radius: 14px;
-            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+            margin-bottom: 30px;
+            padding: 35px;
+            background-color: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(15, 23, 42, 0.05);
         }
 
         .section-title {
             color: var(--dark-color);
-            margin-bottom: 20px;
+            font-size: 25px;
+            margin-bottom: 18px;
+        }
+
+        .section-description {
+            color: var(--muted-color);
+        }
+
+        /* Introduction */
+        .hero-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+            padding: 55px 40px;
+            background: linear-gradient(135deg, #eff6ff, #dbeafe);
+            border: 1px solid #bfdbfe;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .greeting {
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .hero-title {
+            color: var(--dark-color);
+            font-size: clamp(30px, 5vw, 45px);
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+
+        .hero-description {
+            color: var(--muted-color);
+            max-width: 550px;
+        }
+
+        .profile-avatar {
+            width: 145px;
+            height: 145px;
+            min-width: 145px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            color: white;
+            font-size: 45px;
+            font-weight: bold;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.25);
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .about-card {
+            padding: 22px;
+            background-color: #f8fafc;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .about-card h3 {
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+
+        /* Skills Section */
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .skill-item {
+            padding: 10px 18px;
+            border-radius: 30px;
+            background-color: var(--secondary-color);
+            color: #1d4ed8;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /* Interests Section */
+        .interests-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        .interest-card {
+            padding: 22px 15px;
+            text-align: center;
+            border-radius: 12px;
+            background-color: #f8fafc;
+            transition: transform 0.2s ease;
+        }
+
+        .interest-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .interest-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .interest-card h3 {
+            color: var(--dark-color);
+            font-size: 16px;
         }
 
         /* Footer */
         .site-footer {
-            padding: 24px 0;
+            padding: 25px 0;
             background-color: var(--dark-color);
-            color: white;
+            color: var(--white);
             text-align: center;
         }
 
-        @media (max-width: 600px) {
+        .site-footer p {
+            font-size: 14px;
+            color: #cbd5e1;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 650px) {
             main {
                 padding: 30px 0;
             }
 
             section {
-                padding: 22px;
+                padding: 25px 20px;
+            }
+
+            .hero-section {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 35px 22px;
+            }
+
+            .profile-avatar {
+                width: 115px;
+                height: 115px;
+                min-width: 115px;
+                font-size: 36px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .interests-grid {
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -93,7 +251,7 @@
     <!-- Website Header -->
     <header class="site-header">
         <div class="container">
-            <a href="#" class="brand">Bao Minh.</a>
+            <a href="#" class="brand">Bao Minh<span>.</span></a>
         </div>
     </header>
 
@@ -101,27 +259,108 @@
     <main class="container">
 
         <!-- Introduction Section -->
-        <section id="introduction">
-            <h1 class="section-title">
-                Introduction
-            </h1>
-            <!-- Introduction content will be added later -->
+        <section id="introduction" class="hero-section">
+            <div class="hero-text">
+                <p class="greeting">WELCOME TO MY PORTFOLIO</p>
+
+                <h1 class="hero-title">
+                    Hello, I'm Bao Minh!
+                </h1>
+
+                <p class="hero-description">
+                    An enthusiastic student who loves technology,
+                    programming, and discovering new things.
+                    Welcome to my personal space!
+                </p>
+            </div>
+
+            <div class="profile-avatar">
+                BM
+            </div>
         </section>
 
-        <!-- About Section -->
+        <!-- About Me Section -->
         <section id="about">
-            <h2 class="section-title">
-                About Me
-            </h2>
-            <!-- Personal information will be added later -->
+            <h2 class="section-title">About Me</h2>
+
+            <p class="section-description">
+                My name is Bao Minh. I am a student with a strong
+                interest in information technology and software
+                development.
+            </p>
+
+            <br>
+
+            <div class="about-content">
+                <div class="about-card">
+                    <h3>My Background</h3>
+                    <p>
+                        I enjoy learning about programming,
+                        computer science, and modern web technologies.
+                        I am always looking for opportunities to
+                        improve my knowledge.
+                    </p>
+                </div>
+
+                <div class="about-card">
+                    <h3>My Goals</h3>
+                    <p>
+                        My goal is to become a better programmer,
+                        develop practical projects, and build useful
+                        applications through continuous learning
+                        and practice.
+                    </p>
+                </div>
+            </div>
         </section>
 
-        <!-- Contact Section -->
-        <section id="contact">
-            <h2 class="section-title">
-                Contact
-            </h2>
-            <!-- Contact information will be added later -->
+        <!-- Skills Section -->
+        <section id="skills">
+            <h2 class="section-title">What I'm Learning</h2>
+
+            <p class="section-description">
+                These are some of the technologies and tools
+                I am currently exploring and practicing.
+            </p>
+
+            <div class="skills-list">
+                <span class="skill-item">C++</span>
+                <span class="skill-item">HTML</span>
+                <span class="skill-item">CSS</span>
+                <span class="skill-item">Git</span>
+                <span class="skill-item">GitHub</span>
+                <span class="skill-item">Problem Solving</span>
+            </div>
+        </section>
+
+        <!-- Interests Section -->
+        <section id="interests">
+            <h2 class="section-title">My Interests</h2>
+
+            <p class="section-description">
+                Beyond studying, I enjoy activities that help me
+                stay curious, creative, and motivated.
+            </p>
+
+            <div class="interests-grid">
+                <div class="interest-card">
+                    <div class="interest-icon">💻</div>
+                    <h3>Programming</h3>
+                    <p>Building projects and exploring technology.</p>
+                </div>
+
+                <div class="interest-card">
+                    <div class="interest-icon">📚</div>
+                    <h3>Learning</h3>
+                    <p>Discovering new knowledge and ideas.</p>
+                </div>
+
+                <div class="interest-card">
+                    <div class="interest-icon">🎮</div>
+                    <h3>Entertainment</h3>
+                    <p>Enjoying games and relaxing in my free time.</p>
+                </div>
+            </div>
         </section>
 
     </main>
@@ -129,7 +368,8 @@
     <!-- Website Footer -->
     <footer class="site-footer">
         <div class="container">
-            <!-- Footer content will be added later -->
+            <p>© 2026 Bao Minh. All rights reserved.</p>
+            <p>Designed and built with passion.</p>
         </div>
     </footer>
 
