@@ -73,6 +73,7 @@
             background-color: var(--white);
             border-radius: 16px;
             box-shadow: 0 5px 20px rgba(15, 23, 42, 0.05);
+            scroll-margin-top: 30px;
         }
 
         .section-title {
@@ -199,6 +200,36 @@
             font-size: 16px;
         }
 
+        /* Floating Navigation to Team Pages */
+        .page-switcher {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .page-switcher a {
+            min-width: 135px;
+            padding: 11px 18px;
+            background-color: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            font-size: 13px;
+            font-weight: bold;
+            border-radius: 30px;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+            transition: all 0.2s ease;
+        }
+
+        .page-switcher a:hover {
+            background-color: var(--dark-color);
+            transform: translateX(-5px);
+        }
+
         /* Footer */
         .site-footer {
             padding: 25px 0;
@@ -241,6 +272,18 @@
 
             .interests-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .page-switcher {
+                right: 12px;
+                bottom: 12px;
+                gap: 7px;
+            }
+
+            .page-switcher a {
+                min-width: 105px;
+                padding: 9px 12px;
+                font-size: 12px;
             }
         }
     </style>
@@ -372,6 +415,14 @@
             <p>Designed and built with passion.</p>
         </div>
     </footer>
+
+    <!-- Floating Navigation to Team Pages -->
+    <nav class="page-switcher" aria-label="Team pages">
+        <a href="khanhdang.html">Khanh Dang ↗</a>
+        <a href="Page-Tân.html">Page Tân ↗</a>
+        <a href="index.html">Home ↗</a>
+        <a href="tmt.html">TMT ↗</a>
+    </nav>
 
 </body>
 </html>
