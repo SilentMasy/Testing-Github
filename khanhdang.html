@@ -3,16 +3,169 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Xin chào</title>
+  <title>Khánh Đăng</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Segoe UI", sans-serif;
+      color: #fff;
+      background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #ff2d55);
+      background-size: 400% 400%;
+      animation: gradient 15s ease infinite;
+      overflow: hidden;
+    }
+
+    @keyframes gradient {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    canvas { position: fixed; inset: 0; z-index: 0; }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 50px 70px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-12px); }
+    }
+
+    .wave {
+      display: inline-block;
+      font-size: 3rem;
+      animation: wave 1.8s infinite;
+      transform-origin: 70% 70%;
+    }
+
+    @keyframes wave {
+      0%, 60%, 100% { transform: rotate(0deg); }
+      10%, 30%      { transform: rotate(14deg); }
+      20%, 40%      { transform: rotate(-8deg); }
+      50%           { transform: rotate(10deg); }
+    }
+
+    h1 { font-size: 2.2rem; margin: 10px 0; }
+
+    .name {
+      font-size: 3.2rem;
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 0 10px #ff2d55, 0 0 30px #ff2d55, 0 0 60px #ff2d55;
+      margin-bottom: 10px;
+    }
+
+    #typing {
+      font-size: 1.2rem;
+      color: #ddd;
+      min-height: 1.6em;
+    }
+
+    #typing::after { content: "|"; animation: blink 0.8s infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    #clock {
+      margin-top: 25px;
+      font-size: 2rem;
+      font-weight: 300;
+      letter-spacing: 4px;
+      color: #ffd1dc;
+    }
+  </style>
 </head>
 <body>
-  <h1>Xin chào thế giới! 👋</h1>
-  <h1>Tôi tên là Khánh Đăng</h1>
-  <p>Đây là trang HTML đầu tiên của tôi.</p>
+  <canvas id="bg"></canvas>
+
+  <div class="card">
+    <span class="wave">👋</span>
+    <h1>Xin chào thế giới!</h1>
+    <div class="name">Khánh Đăng</div>
+    <p id="typing"></p>
+    <div id="clock"></div>
+  </div>
 
   <script>
-    document.write("<p>Dòng này được in ra bằng JavaScript.</p>");
-    console.log("Xin chào từ console!");
+    // Dòng chữ gõ từng ký tự
+    const text = "Đây là trang HTML đầu tiên của tôi ✨";
+    const typing = document.getElementById("typing");
+    let i = 0;
+    (function type() {
+      if (i < text.length) {
+        typing.textContent += text[i++];
+        setTimeout(type, 70);
+      }
+    })();
+
+    // Đồng hồ
+    function tick() {
+      document.getElementById("clock").textContent =
+        new Date().toLocaleTimeString("vi-VN");
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    // Hạt sáng bay lơ lửng
+    const canvas = document.getElementById("bg");
+    const ctx = canvas.getContext("2d");
+    function resize() {
+      canvas.width = innerWidth;
+      canvas.height = innerHeight;
+    }
+    resize();
+    addEventListener("resize", resize);
+
+    const dots = Array.from({ length: 80 }, () => ({
+      x: Math.random() * innerWidth,
+      y: Math.random() * innerHeight,
+      r: Math.random() * 2.5 + 0.5,
+      vx: (Math.random() - 0.5) * 0.6,
+      vy: (Math.random() - 0.5) * 0.6,
+    }));
+
+    (function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const d of dots) {
+        d.x += d.vx;
+        d.y += d.vy;
+        if (d.x < 0 || d.x > canvas.width) d.vx *= -1;
+        if (d.y < 0 || d.y > canvas.height) d.vy *= -1;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.7)";
+        ctx.fill();
+      }
+      // Nối các hạt ở gần nhau bằng đường mảnh
+      for (let a = 0; a < dots.length; a++) {
+        for (let b = a + 1; b < dots.length; b++) {
+          const dx = dots[a].x - dots[b].x;
+          const dy = dots[a].y - dots[b].y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 110) {
+            ctx.strokeStyle = `rgba(255, 255, 255, ${0.15 * (1 - dist / 110)})`;
+            ctx.beginPath();
+            ctx.moveTo(dots[a].x, dots[a].y);
+            ctx.lineTo(dots[b].x, dots[b].y);
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(draw);
+    })();
   </script>
 </body>
 </html>
