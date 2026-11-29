@@ -202,7 +202,9 @@ Trần Minh Thạch|Task 1, 2, 3, 4, 6, 7|Tạo repo và các file README, .giti
   - [Add report structure, overview and team contribution](https://github.com/SilentMasy/Testing-Github/commit/320042d9c4779b971201b4299ef4c9f952783fa4)
   - [Add report section for Task 1, 2, 3, 4](https://github.com/SilentMasy/Testing-Github/commit/5314c2eefb0e72db8afd3cdb408970af11dace22)
   - [Add report section for Task 5](https://github.com/SilentMasy/Testing-Github/commit/a9e4e944b2e964e36aa9fd59c95f2c779adc297b)
-  - [Add report section for Task 6](https://github.com/<tài-khoản>/<tên-repo>/commit/<hash>)
+  - [Add report section for Task 6](https://github.com/SilentMasy/Testing-Github/pull/10)
+
+![Lịch sử commit của docs/REPORT.md](images/reportLog.png)
 
 **Result:**  
 - Báo cáo `docs/REPORT.md` có sẵn trực tiếp trên GitHub với ≥ 3 commit liên quan, mỗi thành viên đều đóng góp, và được liên kết từ `README.md`.
