@@ -169,19 +169,40 @@ Trần Minh Thạch|Task 1, 2, 3, 4, 6, 7|Tạo repo và các file README, .giti
 
 ### Task 6. Preparing a Release and Deploying the Website
 **Work completed:**
-- Nhóm đã cập nhật `README.md` và `CHANGELOG.md` (mục `[1.0.0]`) qua nhánh `docs/release`, PR #<số> được review và merge.
-- Student A tạo và push tag `v1.0.0` trên `main`:
-  `git tag v1.0.0` rồi `git push origin v1.0.0`
-- Student D bật GitHub Pages (Settings → Pages, deploy từ nhánh `main`) và kiểm tra website hoạt động.
+- Nhóm đã cập nhật `README.md` và `CHANGELOG.md` (mục `[1.0.0]`) qua nhánh `docs/release`, [PR #9](images/PR9.png) được review và merge.
+- Repository đã được tạo và push tag `v1.0.0` trên `main` bằng lệnh `git tag v1.0.0` và `git push origin v1.0.0`
+- Nhóm đã bật GitHub Pages kiểm tra website hoạt động.
+
 **Evidence:**
+- Lệnh tag: [images/tagCommand.png](images/tagCommand.png)
+- Tag: https://github.com/SilentMasy/Testing-Github/releases/tag/v1.0.0
+- PR cập nhật README và CHANGELOG: https://github.com/SilentMasy/Testing-Github/pull/9
+- Website: https://silentmasy.github.io/Testing-Github/
+
+
+![Tag v1.0.0 trên GitHub](images/tagv1.png)
+![Cấu hình GitHub Pages](images/githubPageSetting.png)
+![Website đã publish](images/website.png)
+
 
 **Result:**
+- Bản release `v1.0.0` đã được đánh dấu bằng Git tag
+- Website được xuất bản và truy cập được qua link ở trên
 
 ---
 
 ### Task 7. Writing the Project Report
 **Work completed:**
+- Đã tạo `docs/REPORT.md` với cấu trúc báo cáo và nội dung hoàn thiện
+- Mỗi thành viên đều bổ sung dòng đóng góp của mình trong bảng Team Contributions và phần Implementation and Evidence cho các task đã thực hiện, kèm ảnh trong `docs/images/`
+- Các thay đổi đều qua nhánh riêng và Pull Request
 
 **Evidence:**
+- Các commit liên quan đến báo cáo:
+  - [Add report structure, overview and team contribution](https://github.com/SilentMasy/Testing-Github/commit/320042d9c4779b971201b4299ef4c9f952783fa4)
+  - [Add report section for Task 1, 2, 3, 4](https://github.com/SilentMasy/Testing-Github/commit/5314c2eefb0e72db8afd3cdb408970af11dace22)
+  - [Add report section for Task 5](https://github.com/SilentMasy/Testing-Github/commit/a9e4e944b2e964e36aa9fd59c95f2c779adc297b)
+  - [Add report section for Task 6](https://github.com/<tài-khoản>/<tên-repo>/commit/<hash>)
 
-**Result:**
+**Result:**  
+- Báo cáo `docs/REPORT.md` có sẵn trực tiếp trên GitHub với ≥ 3 commit liên quan, mỗi thành viên đều đóng góp, và được liên kết từ `README.md`.
