@@ -46,39 +46,103 @@ Trần Minh Thạch|Task 1, 2, 3, 4, 6, 7|Tạo repo và các file README, .giti
 ### Task 1. Setting Up the Repository and Managing Commits
 **Work completed:**
 <!-- What your group did -->
+- Nhóm đã tạo repository tên "Testing-Github", tạo file README.md, CHANGELOG.md, .gitignore và đẩy lên GitHub.
+- Các thành viên đều đã tải Git, kết nối với "Testing-Github" và sử dụng các lệnh git add, git commit, git push, git status, git log, git show, and git diff ít nhất một lần.
 
 **Evidence:**
 <!-- Screenshots (docs/images/), GitHub links, Git command outputs -->
+- Initiate commit: https://github.com/SilentMasy/Testing-Github/commit/c3d5ccccc04d073c859c8d3d6ea281acf6b40422
+- Add first files: https://github.com/SilentMasy/Testing-Github/commit/17e7421937ac7a8d7f3448966df435a39c384227
+- Các thành viên sử dụng lệnh Git:
+    - Tân: 
+        - [git config](images/git-config.png)
+        - [git status & dif](images/git-status-diff.png)
+        - [git commit & log & push](images/add-commit-log-push.png)
+    - Minh: 
+        - [git status](images/minhGitStatus.png)
+        - [git log](images/minhGitLog.png)
+        - [git show](images/minhGitShow.png)
+        - [git diff](images/minhGitDiff.png)
+        - git add & commit: [#1](images/minhGitCommit0.png), [#2](images/minhGitCommit1.png), [#3](images/minhGitCommit2.png), [#4](images/minhGitCommit3.png)
+        - [git push](images/minhGitPush.png)
+    - Đăng:
+        - [git status & git log](images/dangGitStatusLog.png)
+        - git show: [#1](images/dangGitShow1.png), [#2](images/dangGitShow2.png)
+        - [git diff](images/dangGitDiff.png)
+        - git add & commit: [#1](images/dangGitCommit0.png), [#2](images/dangGitCommit1.png), [#3](images/dangGitCommit2.png), [#4](images/dangGitCommit3.png)
+        - [git push](images/dangGitPush.png)
+    - Thạch:
+        - [git status](images/thachGitStatus.png)
+        - [git log](images/thachGitLog.png)
+        - [git show](images/thachGitShow.png)
+        - [git diff](images/thachGitDiff.png)
+        - [git add & commit](images/thachGitAddCommit.png)
+        - [git push](images/thachGitPush.png)
 
 **Result:**
 <!-- Outcome of the task -->
+- Tạo được môi trường GitHub để các thành viên hợp tác làm việc và quản lý
+- Các thành viên đều đã có cơ hội làm quen với lệnh Git và repository
+- Các thành viên đều đóng góp hơn 3 commit
 
 ---
 
 ### Task 2. Working with Branches
 **Work completed:**
+- Tất cả thành viên nhóm đã clone repository về máy, tạo và làm việc trên các branch khác nhau
 
 **Evidence:**
+- Ảnh dùng git clone:
+    - Tân: [git clone](images/git-clone.png)
+    - Minh: [git clone](images/minhGitClone.png)
+    - Đăng: [git clone](images/dangGitClone.png)
+    - Thạch: [git clone](images/thachGitClone.png)
+- Branches link: https://github.com/SilentMasy/Testing-Github/branches
 
 **Result:**
-
+- Mỗi thành viên đã làm quen và hoàn thành các nhánh để hoàn thiện Website
+- Tổng cộng có 10 nhánh đã được tạo
 ---
 
 ### Task 3. Collaborating with Pull Requests
 **Work completed:**
-
+- Mỗi thành viên đều xem chéo những thay đổi của một thành viên khác và comment
+- Nhóm đã hoàn thành merge các pull request chính để hoàn thiện Website
 **Evidence:**
+- Comments: [Tân](images/pr3-review-comment_approved.png), [Minh](images/minhComment.png), [Đăng](images/dangComment.png), [Thạch](images/thachComment.png)
+- Merged pull requests: [Tân](images/pr2-review-merged.png), [Minh](images/minhMerge.png), [Đăng](images/dangMerge.png), [Thạch](images/thachMerge.png)
 
 **Result:**
-
+- Tạo được 4 pull request để hoàn thiện Website
+- Tổng cộng có 4 comment chính đã được review
 ---
 
 ### Task 4. Resolving a Merge Conflict
 **Work completed:**
+- 2 thành viên đã tạo và giải quyết một tình huống merge conflict tại dòng 105 ở file index.html
+- Mô tả:
+    - Title ban đầu [images/titlebandau.png](images/titlebandau.png)
+    - Thạch và Tân cùng dùng lệnh ```pull origin main``` để đưa code về máy
+    - Thạch tạo branch ```feature/update-title-thach```, Tân tạo branch ```feature/update-title-tan``` và mỗi người cùng chỉnh sửa theo một nội dung khác nhau ở dòng 105 tại file index.html:
+        - Commit của Thạch: [images/thachMergeConflictCommit.png](images/thachMergeConflictCommit.png)
+        - Commit của Tân: [images/update-tittle-branch-push.png](images/update-tittle-branch-push.png)
+    - Sau khi Thạch tạo Pull Request và Tân Merge nhánh ```update-title-thach``` vào main ([PR #6 merged](images/pr6-approved-merged.png)), Tân tiếp tục tạo Pull Request.
+    - Thạch Merge nhánh của Tân vào main và không có gì xảy ra, khi log lịch sử thì lại không thấy commit của Tân: [images/afterMergeConflict.png](images/afterMergeConflict.png)
+    - Tân dùng lệnh ```git merge``` và ```git status```, phát hiện cảnh báo lỗi Merge Conflict: [images/mergeConflictError.png](images/mergeConflictError.png)
+- Giải quyết:
+    - Trong đánh dấu [Merge Conflict](images/conflict-markers.png) Tân đã bỏ phần trên của đoạn ```<<<<<<<, =======, >>>>>>>``` bằng tay, bỏ các ký hiệu đánh dấu và commit lại ([resolve commit](images/resolve-commit-push.png))
+    - Tân tạo Pull Request và không còn lỗi Merge Conflict: [images/pr8-created.png](images/pr8-created.png) 
+
 
 **Evidence:**
+- Merge Conflict error: [images/mergeConflictError.png](images/mergeConflictError.png)
+- Merge Conflict marker: [images/conflict-markers.png](images/conflict-markers.png)
+- Merge Conflict resolved: 
+    - [images/mergeConfictResolved.png](images/mergeConfictResolved.png)
+    - [images/git-log-graph.png](images/git-log-graph.png)
 
 **Result:**
+- Conflict đã được xử lý hoàn toàn
 
 ---
 
