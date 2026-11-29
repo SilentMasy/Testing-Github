@@ -169,7 +169,10 @@ Trần Minh Thạch|Task 1, 2, 3, 4, 6, 7|Tạo repo và các file README, .giti
 
 ### Task 6. Preparing a Release and Deploying the Website
 **Work completed:**
-
+- Nhóm đã cập nhật `README.md` và `CHANGELOG.md` (mục `[1.0.0]`) qua nhánh `docs/release`, PR #<số> được review và merge.
+- Student A tạo và push tag `v1.0.0` trên `main`:
+  `git tag v1.0.0` rồi `git push origin v1.0.0`
+- Student D bật GitHub Pages (Settings → Pages, deploy từ nhánh `main`) và kiểm tra website hoạt động.
 **Evidence:**
 
 **Result:**

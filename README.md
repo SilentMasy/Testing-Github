@@ -23,7 +23,7 @@ STT|Tên|MSSV|Công việc
 - GitHub Pages
 - Markdown
 ## Links
-Repository: <URL repo GitHub>  
-Website (GitHub Pages): <URL website>  
+Repository: https://github.com/SilentMasy/Testing-Github   
+Website (GitHub Pages): https://silentmasy.github.io/Testing-Github/  
 Báo cáo dự án: docs/REPORT.md  
 Lịch sử thay đổi: CHANGELOG.md  
