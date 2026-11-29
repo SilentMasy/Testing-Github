@@ -35,10 +35,10 @@ Trần Minh Thạch|25127497|SilentMasy
 
 Tên|Công việc|Đóng góp|Bằng chứng
 -|-|-|-
-Đào Nhật Tân|Task 1, 2, 3, 4, 6, 7|Tạo file Page-Tân.html, ghi bằng chứng sử dụng lệnh git, xử lý merge conflict, tạo 7 commit, hỗ trợ README và REPORT|[commits](images/tanCommits.png), [PR #1](images/tanPR1.png), [PR #2](images/tanPRmergeConflict.png)
-Trần Khánh Đăng|Task 1, 2, 3, 5, 6, 7|Tạo file khanhdang.html, ghi bằng chứng sử dụng lệnh git, xử lý revert commit, tạo 6 commit, hỗ trợ README và REPORT|[commits](images/dangCommits.png), [PR #1](images/dangPR1.png), [PR #2](images/dangPPrevertCommit.png)
-Lê Nguyễn Bảo Minh|Task 1, 2, 3, 5, 6, 7|Tạo file page-bao-minh.html, ghi bằng chứng sử dụng lệnh git, xử lý revert commit, tạo 6 commit, hỗ trợ README và REPORT|[commits](images/minhCommits.png), [PR #1](images/minhPR1/png), [PR #2](minhPRrevertCommit)
-Trần Minh Thạch|Task 1, 2, 3, 4, 6, 7|Tạo repo và các file README, .gitignore, CHANGELOG; tạo file index.html và tmt.html, ghi bằng chứng sử dụng lệnh git, xử lý revert commit, tạo 9 commits, ghi nội dung README và REPORT|[commits](images/thachCommits.png), [PR #1](images/thachPR1.png), [PR #2](images/thachPRmergeConflict.png)
+Đào Nhật Tân|Task 1, 2, 3, 4, 6, 7|Tạo file Page-Tân.html, ghi bằng chứng sử dụng lệnh git, xử lý merge conflict, tạo 7 commit, hỗ trợ README và REPORT|[commits](images/tanCommits.png), [PR #2](images/tanPR1.png), [PR #6](images/tanPRmergeConflict.png)
+Trần Khánh Đăng|Task 1, 2, 3, 5, 6, 7|Tạo file khanhdang.html, ghi bằng chứng sử dụng lệnh git, xử lý revert commit, tạo 6 commit, hỗ trợ README và REPORT|[commits](images/dangCommits.png), [PR #4](images/dangPR1.png), [PR #7](images/dangPPrevertCommit.png)
+Lê Nguyễn Bảo Minh|Task 1, 2, 3, 5, 6, 7|Tạo file page-bao-minh.html, ghi bằng chứng sử dụng lệnh git, xử lý revert commit, tạo 6 commit, hỗ trợ README và REPORT|[commits](images/minhCommits.png), [PR #1](images/minhPR1.png), [PR #5](images/minhPRrevertCommit.png)
+Trần Minh Thạch|Task 1, 2, 3, 4, 6, 7|Tạo repo và các file README, .gitignore, CHANGELOG; tạo file index.html và tmt.html, ghi bằng chứng sử dụng lệnh git, xử lý revert commit, tạo 9 commits, ghi nội dung README và REPORT|[commits](images/thachCommits.png), [PR #3](images/thachPR1.png), [PR #8](images/thachPRmergeConflict.png)
 ---
 
 ## 3. Implementation and Evidence
@@ -56,7 +56,7 @@ Trần Minh Thạch|Task 1, 2, 3, 4, 6, 7|Tạo repo và các file README, .giti
 - Các thành viên sử dụng lệnh Git:
     - Tân: 
         - [git config](images/git-config.png)
-        - [git status & dif](images/git-status-diff.png)
+        - [git status & diff](images/git-status-diff.png)
         - [git commit & log & push](images/add-commit-log-push.png)
     - Minh: 
         - [git status](images/minhGitStatus.png)
@@ -148,10 +148,22 @@ Trần Minh Thạch|Task 1, 2, 3, 4, 6, 7|Tạo repo và các file README, .giti
 
 ### Task 5. Reverting a Commit
 **Work completed:**
+- Minh tạo nhánh `feature/nav-error`, cố ý đổi một link điều hướng thành đường dẫn sai, commit `Change navigation link (faulty)` ([PR #5](images/nav_error_PR_merged.png)) và merge vào `main`.
+- Đăng xác định commit lỗi bằng `git log`, tạo nhánh `revert/nav-error`, chạy `git revert c811c4c` và merge qua PR #7.
+- Cả nhóm mở lại website để kiểm tra điều hướng.
 
 **Evidence:**
+- Commit lỗi: [images/nav_error_commit_push.png](images/nav_error_commit_push.png)
+- PR #5 (tạo lỗi): [images/nav_error_PR_merged.png](images/nav_error_PR_merged.png)
+- Commit revert: [images/git_push_branch_nav-error.png](images/git_push_branch_nav-error.png)
+- PR #7 (revert): [images/merge_after_revert_commit.png](images/merge_after_revert_commit.png)
+- Lịch sử Git:
+    - Before revert: [images/revert_log_before.png](images/revert_log_before.png)
+    - After revert: [images/revert_log.png](images/revert_log.png)
+- Website sau khi revert: [images/website_after_revert.png](images/website_after_revert.png)
 
 **Result:**
+- Commit lỗi được hoàn tác bằng một commit revert mới (lịch sử không bị xóa hay viết lại). Link điều hướng hoạt động đúng trở lại.
 
 ---
 
